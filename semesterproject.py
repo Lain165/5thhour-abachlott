@@ -17,7 +17,6 @@ partyDict = {
         "HP" : 48,
         "Init" : random.randint(1, 20) + 1,
         "AC" : 17,
-        "AtkMod": 6,
         "Damage" : random.randint(1,6) + random.randint(1,6) + 3
     },
     "Shadowheart" : {
@@ -60,9 +59,7 @@ enemyDict = {
     },
     "Troll": {
         "HP" : 84,
-        "Init": 1,
         "AC" : 15,
-        "AtkMod": 7,
         "Damage" : random.randint(1,6) + random.randint(1,6) + 4
     },
     "Mindflayer": {
@@ -98,54 +95,14 @@ enemyDict = {
 # 4. The second in initiative rolls to attack (and rolls damage) afterwards.
 
 # 5. Repeat steps 2-5 until one of the characters is dead.
-print('Laezel', partyDict["Laezel"])
-print('Troll', enemyDict["Troll"])
-partyDict['Laezel']['AtkMod'] + random.randint(1, 20)
-enemyDict['Troll']['AtkMod'] - random.randint(1, 20)
 
-while partyDict['Laezel']['HP'] > 0 and enemyDict['Troll']['HP'] > 0:
-    print('battle begins')
-    partyDict['Laezel']['AtkMod'] += random.randint(1, 20)
-    enemyDict['Troll']['AtkMod'] += random.randint(1, 20)
-    partyDict['Laezel']['Init'] += random.randint(1, 20)
-    enemyDict['Troll']['Init'] += random.randint(1, 20)
     if partyDict["Laezel"]['Init'] >= enemyDict['Troll']['Init']:
         print('Laezel attacks and fails')
-        print(partyDict['Laezel'])
     elif partyDict['Laezel']['Damage'] == 26:
         partyDict['Laezel']['Damage'] * 2
         enemyDict['Troll']['HP'] -= partyDict['Laezel']['Damage']
-        print('hit troll', enemyDict['Troll'])
     elif partyDict['Laezel']['Damage'] == 5:
         print('laezel misses')
-    elif partyDict['Laezel']['AtkMod'] >= enemyDict['Troll']['AC']:
-        print('laezel hits')
-        enemyDict['Troll']['HP'] -= partyDict['Laezel']['Damage']
-        print("hit Troll", enemyDict['Troll'])
     else:
-        continue
-    if enemyDict['Troll']['Init'] >= partyDict['Laezel']['Init']:
         print('Troll attacks and fails')
-        print(enemyDict['Troll'])
-    elif enemyDict['Troll']['Damage'] == 26:
-        enemyDict['Troll']['Damage'] * 2
-        partyDict['Laezel']['HP'] -= enemyDict['Troll']['Damage']
-        print(partyDict['Laezel'])
-    elif enemyDict['Troll']['Damage'] == 5:
         print('Troll misses')
-    elif enemyDict['Troll']['AtkMod'] >= partyDict['Laezel']['AC']:
-        print('Troll hits')
-        partyDict['Laezel']['HP'] -= enemyDict['Troll']['Damage']
-        print(partyDict['Laezel'])
-    else:
-        continue
-    if partyDict['Laezel']['HP'] <= 0:
-        print('Troll wins')
-    else:
-        1
-    if enemyDict['Troll']['HP'] <= 0:
-        print('Laezel wins')
-    else:
-        1
-else:
-    print('battle end')

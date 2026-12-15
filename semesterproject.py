@@ -138,4 +138,4 @@ while partyDict['Laezel']['HP'] > 0 and enemyDict['Troll']['HP'] > 0:
     if partyDict['Laezel']['HP'] <= 0:
         print('Troll wins')
     else:
-        1
+        print('battle end')
